@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoLimitsAI — OpenAI-Compatible Provider &amp; Setup Hub</title>
+  <meta name="description" content="Unofficial, independent compatibility hub for the NoLimitsAI OpenAI-compatible API: model routes, streaming/tools/vision labels, endpoint overview and setup cards for OpenCode, Codex, Claude Code, Cursor, Cline/Roo/Continue and Open WebUI/LibreChat/SillyTavern." />
+  <meta name="robots" content="index,follow" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===================== Header / hero ===================== -->
+  <header class="site-header" role="banner">
+    <div class="wrap">
+      <p class="eyebrow">Independent compatibility hub</p>
+      <h1>NoLimitsAI — OpenAI-Compatible Provider &amp; Setup Hub</h1>
+      <p class="tagline">One OpenAI-compatible key for MiMo, Qwen, Gemini, GPT, Claude, DeepSeek, GLM, Grok and Kimi. 49 catalog models; pay-as-you-go wallet credit and optional subscriptions.</p>
+
+      <!-- Required deep links — static so they are always present and crawlable -->
+      <nav class="primary-nav" aria-label="Primary NoLimitsAI resources">
+        <a href="https://nolimitsai.net/docs">Docs</a>
+        <a href="https://nolimitsai.net/guides">Guides</a>
+        <a href="https://nolimitsai.net/academy">Academy</a>
+        <a href="https://nolimitsai.net/llms.txt">llms.txt</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== Disclosure (operated-by) ===================== -->
+  <aside class="disclosure" aria-labelledby="disclosure-h">
+    <div class="wrap">
+      <h2 id="disclosure-h" class="visually-hidden">Operated-by disclosure</h2>
+      <p><strong>Operated by NoLimitsAI</strong> (commercial provider) —
+        <a href="https://nolimitsai.net">nolimitsai.net</a>.
+        Maintained from NoLimitsAI's public catalog. NoLimitsAI is a commercial provider included in this data;
+        inclusion is not independent endorsement.</p>
+      <p class="muted">Independent, unofficial hub. OpenCode, Codex, Claude Code, Cursor, Cline, Roo Code, Continue,
+        Open WebUI, LibreChat and SillyTavern are trademarks of their respective owners; this hub is not affiliated
+        with, endorsed by, or official property of any of them. Product names are used only to describe compatibility.
+        No fake official affiliation is claimed.</p>
+    </div>
+  </aside>
+
+  <!-- ===================== Safety callout ===================== -->
+  <section class="safety" aria-labelledby="safety-h">
+    <div class="wrap">
+      <h2 id="safety-h" class="safety-h">
+        <span class="safety-icon" aria-hidden="true">&#128274;</span>
+        Never publish or commit your API key
+      </h2>
+      <p>Your key authorizes every request and is billed to your wallet. Keep it private:</p>
+      <ul class="safety-list">
+        <li>Create the key yourself in the dashboard API tab. Never let a tool, repository or agent conversation store your real key.</li>
+        <li>Keep the key out of code, git commits, screenshots, public channels and shared config files.</li>
+        <li>Set it in your local shell or secret manager (for example <code>NOLIMITSAI_API_KEY</code>) and reference it through an environment variable — never hard-coded.</li>
+        <li>If a key leaks, revoke it in Dashboard&nbsp;&rarr;&nbsp;API and create a new one.</li>
+      </ul>
+      <p class="safety-src muted">Source: NoLimitsAI full reference — human-controlled setup and key handling.</p>
+    </div>
+  </section>
+
+  <!-- ===================== Main ===================== -->
+  <main id="main" class="wrap" role="main">
+
+    <!-- In-page navigation -->
+    <nav class="section-nav" aria-label="Sections on this page">
+      <a href="#connection">Connection facts</a>
+      <a href="#endpoints">Endpoint overview</a>
+      <a href="#setup">Setup cards</a>
+      <a href="#models">Model explorer</a>
+      <a href="#resources">Official resources</a>
+    </nav>
+
+    <!-- Universal connection facts (rendered from data.js) -->
+    <section id="connection" class="section" aria-labelledby="connection-h">
+      <h2 id="connection-h">Universal connection facts</h2>
+      <p class="section-intro">These apply to any OpenAI-compatible client. They are the facts every setup card below builds on.</p>
+      <dl id="universal-facts" class="facts" aria-describedby="connection-h"><!-- populated by app.js --></dl>
+      <noscript>
+        <p class="fallback">The connection-facts table needs JavaScript. The essential fact: the base URL for every
+          client is <code>https://nolimitsai.net/v1</code>, authenticated with your own Bearer key. Full API
+          documentation is at <a href="https://nolimitsai.net/docs">/docs</a>.</p>
+      </noscript>
+    </section>
+
+    <!-- Endpoint overview (rendered from data.js; limited to captured first-party facts) -->
+    <section id="endpoints" class="section" aria-labelledby="endpoints-h">
+      <h2 id="endpoints-h">Endpoint overview</h2>
+      <p class="section-intro">Captured first-party facts from the inference specification and full reference. Nothing here is inferred beyond the source.</p>
+      <div class="table-scroll" role="region" aria-labelledby="endpoints-h" tabindex="0">
+        <table class="endpoint-table">
+          <caption class="visually-hidden">NoLimitsAI inference endpoints</caption>
+          <thead>
+            <tr>
+              <th scope="col">Method</th>
+              <th scope="col">Path</th>
+              <th scope="col">Summary</th>
+              <th scope="col">Auth</th>
+            </tr>
+          </thead>
+          <tbody id="endpoint-body"><!-- populated by app.js --></tbody>
+        </table>
+      </div>
+      <h3 class="subhead">Endpoint behavior notes</h3>
+      <ul id="endpoint-facts" class="notes-list"><!-- populated by app.js --></ul>
+      <noscript>
+        <p class="fallback">The endpoint table needs JavaScript. The authoritative inference specification is at
+          <a href="https://nolimitsai.net/openapi.json">/openapi.json</a> and the API docs at
+          <a href="https://nolimitsai.net/docs">/docs</a>.</p>
+      </noscript>
+    </section>
+
+    <!-- Setup cards (rendered from data.js; steps limited to source) -->
+    <section id="setup" class="section" aria-labelledby="setup-h">
+      <h2 id="setup-h">Setup cards</h2>
+      <p class="section-intro">Grouped by tool. Steps come only from the captured NoLimitsAI source; where a tool is not
+        broken out in the source, the card says so and points to the official guides instead of inventing steps.</p>
+      <div id="setup-cards" class="cards"><!-- populated by app.js --></div>
+      <noscript>
+        <p class="fallback">Setup cards, the endpoint overview and the model explorer need JavaScript. For the official,
+          authoritative steps open the
+          <a href="https://nolimitsai.net/guides">NoLimitsAI guides</a> or the
+          <a href="https://nolimitsai.net/academy">setup academy</a>. The base URL for every client is
+          <code>https://nolimitsai.net/v1</code>.</p>
+      </noscript>
+    </section>
+
+    <!-- Model explorer (interactive; rendered from data.js) -->
+    <section id="models" class="section" aria-labelledby="models-h">
+      <h2 id="models-h">Model explorer</h2>
+      <p class="section-intro">Filter the 49-model catalog by route, family and capability. Capability labels
+        (streaming, tools, vision) are shown exactly as the source records them.</p>
+
+      <form id="model-controls" class="controls" aria-label="Model filters" onsubmit="return false;">
+        <fieldset class="control-group">
+          <legend>Route</legend>
+          <div id="route-filters" class="chip-group" role="group" aria-label="Filter by route"><!-- populated by app.js --></div>
+        </fieldset>
+
+        <div class="control-group">
+          <label for="family-filter">Family</label>
+          <select id="family-filter" name="family">
+            <option value="">All families</option>
+            <!-- populated by app.js -->
+          </select>
+        </div>
+
+        <fieldset class="control-group">
+          <legend>Capability</legend>
+          <div class="chip-group">
+            <label class="chip"><input type="checkbox" id="cap-tools" /> Tools supported</label>
+            <label class="chip"><input type="checkbox" id="cap-uncensored" /> Uncensored</label>
+            <label class="chip"><input type="checkbox" id="cap-zdr" /> ZDR</label>
+          </div>
+        </fieldset>
+
+        <div class="control-group">
+          <label for="model-search">Search model</label>
+          <input type="search" id="model-search" name="q" placeholder="Model ID or name" autocomplete="off" />
+        </div>
+
+        <div class="control-group control-actions">
+          <button type="button" id="reset-filters" class="btn-reset">Reset filters</button>
+        </div>
+      </form>
+
+      <p id="model-count" class="result-count" role="status" aria-live="polite"><!-- populated by app.js --></p>
+
+      <p class="filter-note muted" id="uncensored-note">
+        Note from source: uncensored models work in compatible API clients and CLI; web chat uses standard models.
+        Availability varies.
+      </p>
+
+      <div id="model-results" class="model-grid"><!-- populated by app.js --></div>
+
+      <noscript>
+        <p class="fallback">The interactive model explorer needs JavaScript. The full, authoritative catalog with exact
+          model IDs, prices and capabilities is at the
+          <a href="https://nolimitsai.net/models">model directory</a> and the
+          <a href="https://nolimitsai.net/models.json">machine catalog</a>.</p>
+      </noscript>
+    </section>
+
+    <!-- Official resources / deep links (rendered from data.js) -->
+    <section id="resources" class="section" aria-labelledby="resources-h">
+      <h2 id="resources-h">Official resources</h2>
+      <p class="section-intro">First-party NoLimitsAI destinations. The four primary links are also in the header above.</p>
+      <ul id="deep-links" class="link-grid"><!-- populated by app.js --></ul>
+    </section>
+
+  </main>
+
+  <!-- ===================== Footer ===================== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="wrap">
+      <p><strong>Operated by NoLimitsAI</strong> — commercial provider. Independent, unofficial compatibility hub; no
+        fake official affiliation. Product names are trademarks of their respective owners and are used only to describe
+        compatibility.</p>
+      <p class="muted">Built only from captured first-party NoLimitsAI sources (<code>graph.json</code>,
+        <code>llms-full.txt</code>, <code>openapi.json</code>). Capability labels are preserved verbatim; unknown values
+        remain <code>null</code>. Generated 2026-12-23. This is a static hub: it runs from the local filesystem with no
+        dependencies and stores no data.</p>
+      <p class="muted">
+        <a href="https://nolimitsai.net/privacy">Privacy</a> ·
+        <a href="https://nolimitsai.net/terms">Terms</a> ·
+        <a href="https://nolimitsai.net/status">Live health</a> ·
+        <a href="https://nolimitsai.net/docs">Docs</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Dataset first, then behavior. Classic scripts (not modules) so the page works from file:// -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
